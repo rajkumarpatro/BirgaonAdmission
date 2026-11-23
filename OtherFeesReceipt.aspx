@@ -23,7 +23,7 @@
         <div class="col-md-8">
             <div class="receipt-box">
                 <div class="receipt-header">
-                    <h4 class="text-dark fw-bold mb-1">Frowning Fees Receipt</h4>  
+                    <h4 class="text-dark fw-bold mb-1">Forwarding Fees Receipt</h4>  
                 </div>
 
                 <div class="row mb-3">
@@ -60,7 +60,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Frowning Fees Charges</td>
+                                <td>Forwarding Fees Charges</td>
                                 <td class="text-end fw-bold">₹<%= paidAmount %></td>
                             </tr>
                             <tr>
@@ -81,8 +81,13 @@
                 <div class="text-center d-print-none">
                     <button type="button" class="btn btn-primary px-4 fw-bold" onclick="window.print();">
                         <i class="fas fa-print me-1"></i> Print Receipt
-                    3</button>
-                    <a href="Student.aspx?rid=<%= Request.QueryString["rid"] %>" class="btn btn-secondary px-4 ms-2">Back to Profile</a>
+                    </button>
+                    <% 
+                        string backUrl = (Request.QueryString["type"] != null && Request.QueryString["type"].Equals("Private", StringComparison.OrdinalIgnoreCase)) 
+                            ? "PVTStudent.aspx?rid=" + Request.QueryString["rid"] 
+                            : "Student.aspx?rid=" + Request.QueryString["rid"];
+                    %>
+                    <a href="<%= backUrl %>" class="btn btn-secondary px-4 ms-2">Back to Profile</a>
                 </div>
             </div>
         </div>

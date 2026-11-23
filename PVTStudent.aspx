@@ -301,16 +301,16 @@
                                         <div>
                                             <div class="d-flex align-items-center mb-1">
                                                 <i class="fas fa-exclamation-circle text-warning me-2 fs-5"></i>
-                                                <h6 class="text-danger font-weight-bold mb-0">FROWNING FEES</h6>
+                                                <h6 class="text-danger font-weight-bold mb-0">FORWARDING FEES</h6>
                                             </div>
 
                                             <!-- Case 1: Payment Pending (jab fees paid na ho) -->
                                             <div id="dv_OtherFeesPending" runat="server">
-                                                <p class="text-muted small mb-1">Fees to be paid: ₹<span id="lbl_FrowningFees"><%= baseFeesAmount %></span></p>
-                                                <asp:Label ID="lbl_FrowningFees_Server" runat="server" CssClass="d-none" Text="40"></asp:Label>
+                                                <p class="text-muted small mb-1">Fees to be paid: ₹<span id="lbl_ForwardingFees"><%= baseFeesAmount %></span></p>
+                                                <asp:Label ID="lbl_ForwardingFees_Server" runat="server" CssClass="d-none" Text="40"></asp:Label>
 
                                                 <div class="mt-3">
-                                                    <button id="rzp-button-other" type="button" style="display:none;" class="btn btn-warning text-white fw-bold w-100 shadow-sm">Pay Fees</button>
+                                                    <button id="rzp-button-other" type="button" class="btn btn-warning text-white fw-bold w-100 shadow-sm">Pay Fees</button>
 
                                                     <asp:HiddenField ID="hf_razorpay_payment_id" runat="server" />
                                                     <asp:HiddenField ID="hf_razorpay_order_id" runat="server" />
@@ -325,7 +325,7 @@
                                             <div id="dv_OtherFeesReceipt" runat="server" visible="false">
                                                 <p class="text-success small mb-1 font-weight-bold">Payment Status: Paid Successfully</p>
                                                 <div class="mt-3">
-                                                    <asp:Button ID="btn_OtherFeesReceipt" runat="server"  Enabled="false"  Text="Other Fees Receipt" CssClass="btn btn-success fw-bold w-100 shadow-sm" OnClick="btn_OtherFeesReceipt_Click" />
+                                                    <asp:Button ID="btn_OtherFeesReceipt" runat="server" Text="Other Fees Receipt" CssClass="btn btn-success fw-bold w-100 shadow-sm" OnClick="btn_OtherFeesReceipt_Click" />
                                                 </div>
                                             </div>
 
@@ -352,7 +352,7 @@ function calculateTotalFees() {
     if (ddl1 && ddl1.value === "Yes") total += 40;
     if (ddl3 && ddl3.value === "Yes") total += 40;
 
-    var lbl = document.getElementById('lbl_FrowningFees');
+    var lbl = document.getElementById('lbl_ForwardingFees');
     if (lbl) lbl.innerText = total;
 
     var hf = document.getElementById('<%= hf_final_amount.ClientID %>');
@@ -372,13 +372,14 @@ function initRazorpayButton() {
         var ddl1 = document.getElementById('<%= ddl_ATKT_1.ClientID %>');
         var ddl3 = document.getElementById('<%= ddl_ATKT_3.ClientID %>');
 
-        if ((semester === "3" || semester === "5") && ddl1 && ddl1.value !== "Yes" && ddl1.value !== "No") {
+        var semInt = parseInt(semester, 10) || 0;
+        if (semInt >= 3 && ddl1 && ddl1.value !== "Yes" && ddl1.value !== "No") {
             alert("Please select ATKT Semester 1.");
             ddl1.focus();
             return false;
         }
 
-        if (semester === "5" && ddl3 && ddl3.value !== "Yes" && ddl3.value !== "No") {
+        if (semInt >= 5 && ddl3 && ddl3.value !== "Yes" && ddl3.value !== "No") {
             alert("Please select ATKT Semester 3.");
             ddl3.focus();
             return false;

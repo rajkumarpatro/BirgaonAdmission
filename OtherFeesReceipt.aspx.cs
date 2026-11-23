@@ -55,7 +55,7 @@ public partial class OtherFeesReceipt : System.Web.UI.Page
                          FROM TBL_COLLEGE_OTHER_FEES f
                          INNER JOIN TBL_REGISTRATION d ON f.REGISTRATION_ID = d.REGISTRATION_ID
                          INNER JOIN TBL_COURSE C ON d.COURSE = C.CourseId
-                         WHERE f.REGISTRATION_ID = @RegId AND f.FEES_PAID = 'Yes'
+                         WHERE f.REGISTRATION_ID = @RegId AND f.STUDENT_TYPE = 'Regular' AND f.FEES_PAID = 'Yes'
                          ORDER BY f.FEES_DATE DESC";
 
         using (SqlConnection con = new SqlConnection(Connection.My_Connection()))
@@ -94,7 +94,7 @@ public partial class OtherFeesReceipt : System.Web.UI.Page
                          FROM TBL_COLLEGE_OTHER_FEES f
                          INNER JOIN TBL_PVT_REGISTRATION d ON f.REGISTRATION_ID = d.REGISTRATION_ID
                          INNER JOIN TBL_COURSE C ON d.COURSE = C.CourseId
-                         WHERE f.REGISTRATION_ID = @RegId AND f.FEES_PAID = 'Yes'
+                         WHERE f.REGISTRATION_ID = @RegId AND f.STUDENT_TYPE = 'Private' AND f.FEES_PAID = 'Yes'
                          ORDER BY f.FEES_DATE DESC";
 
         using (SqlConnection con = new SqlConnection(Connection.My_Connection()))

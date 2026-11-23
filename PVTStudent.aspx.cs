@@ -246,7 +246,7 @@ public partial class PVTStudent : System.Web.UI.Page
 
     private void CheckOtherFeesSection(int registrationId)
     {
-        bool isFeesPaid = feeshelper.CheckOtherFees(registrationId, "Private ");
+        bool isFeesPaid = feeshelper.CheckOtherFees(registrationId, "Private");
         pnl_OtherFees.Visible = true;
 
         if (isFeesPaid)
@@ -330,8 +330,9 @@ public partial class PVTStudent : System.Web.UI.Page
         }
 
         // Helper class ko call karna
+        string signature = hf_razorpay_signature.Value;
         string errorMsg = "";
-        bool isSuccess = FeesHelper.VerifyAndSaveOtherFees(regId, calculatedAmount, paymentId, orderIdRes, atktValue, out errorMsg);
+        bool isSuccess = FeesHelper.VerifyAndSaveOtherFees(regId, "Private", calculatedAmount, paymentId, orderIdRes, atktValue, signature, out errorMsg);
 
         if (isSuccess)
         {
