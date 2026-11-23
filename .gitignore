@@ -1,0 +1,32 @@
+## Visual Studio & User Specific Files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build Outputs & Intermediates
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.pdb
+*.cache
+*.FileListAbsolute.txt
+
+## Application Logs
+ActivityLOG/*
+!ActivityLOG/.gitkeep
+EXLOG/*
+!EXLOG/.gitkeep
+*.log
+
+## NuGet Packages
+packages/*
+!packages/repositories.config
+
+## Temporary / OS Files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.onetoc2
+*.tmp

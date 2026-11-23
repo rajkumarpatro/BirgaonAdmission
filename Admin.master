@@ -1,0 +1,301 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Admin.master.cs" Inherits="Admin" %>
+<%@ Import Namespace="System.Data" %>
+<%@ Import Namespace="System.Data.SqlClient" %>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon, Raipur Chhattisgarh</title>
+
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya has been a beacon of excellence in education, fostering intellectual growth, innovation, and character development."/>
+    <meta name="keywords" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon Raipur Chhattisgarh, शहीद नंदकुमार पटेल शासकीय महाविद्यालय बीरगांव रायपुर छत्तीसगढ़, snkp.ac.in, www.snkp.ac.in, 
+    snkp, Shaheed Nandkumar Patel Govt College, Shaheed Nandkumar Patel Govt College in Raipur, Shaheed Nandkumar Patel Govt College Birgaon, Shaheed Nandkumar Patel Govt College in Birgaon, Shaheed Nandkumar Patel Govt College Birgaon in Raipur, Shaheed Nandkumar Patel, College Birgaon in Raipur, Govt College Birgaon in Raipur, Shaskiya Mahavidyalaya Birgaon, Shaskiya Mahavidyalaya, Shaskiya Mahavidyalaya Raipur, Shaskiya Mahavidyalaya Chhattisgarh, Govt College Raipur, Govt College Birgaon, University in Raipur, Chhattisgarh."/>
+    <meta name="author" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon, Raipur Chhattisgarh" />
+    <!-- Favicon icon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon"/>
+
+    <!-- prism css -->
+    <link rel="stylesheet" href="assets/css/plugins/prism-coy.css"/>
+
+    <!-- vendor css -->
+    <link rel="stylesheet" href="assets/css/style.css"/>
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+
+<form id="form1" runat="server">
+    <!-- [ Pre-loader ] start -->
+    <%--<div class="loader-bg">
+        <div class="loader-track">
+            <div class="loader-fill"></div>
+        </div>
+    </div>--%>
+    <!-- [ Pre-loader ] End -->
+<%
+    DataTable dt_admin = new DataTable();
+    if (Session["UserDetails"] != null)
+    {
+        dt_admin = Session["UserDetails"] as DataTable;
+    }
+    else
+    {
+        Response.Redirect("Login.aspx"); 
+    }
+%>
+        
+<!-- [ navigation menu ] start -->
+    <nav class="pcoded-navbar theme-horizontal menu-light brand-blue">
+        <div class="navbar-wrapper">
+            <div class="navbar-content sidenav-horizontal" id="layout-sidenav">
+                <ul class="nav pcoded-inner-navbar sidenav-inner">
+                    <li class="nav-item pcoded-menu-caption">
+                        <label>Navigation</label>
+                    </li>
+                    <li class="nav-item"><a href="Dashboard.aspx" class="nav-link "><span class="pcoded-micon"><i class="feather icon-home"></i></span><span class="pcoded-mtext">Dashboard</span></a></li>
+                    
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link "><span class="pcoded-micon"><i class="feather icon-user"></i></span><span class="pcoded-mtext">Registration</span></a>
+                        <ul class="pcoded-submenu">
+                            <li><a href="AdmissionSemesterPromotion.aspx">Promote Next Sem</a></li>
+                            <li><a href="RegistrationIdSemesterPromotion.aspx">Promote by Registration Id Next Sem</a></li>
+                            <li><a href="StudentRegistration.aspx">Student Registration</a></li>
+                            <li><a href="EditApplication.aspx">Edit Register Application</a></li>
+                            <li><a href="ExamRegistration.aspx">Private Student Registration</a></li>
+                            <li><a href="EditPrivateApplication.aspx">Edit Register Private Application</a></li>
+                        </ul>
+                    </li>
+
+
+
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link "><span class="pcoded-micon"><i class="feather icon-airplay"></i></span><span class="pcoded-mtext">Admission</span></a>
+                        <ul class="pcoded-submenu">
+                            <%--<li><a href="StudentRegistrationPart1.aspx">Registration For 1st Year</a></li>--%>
+                            <li><a href="DownloadMeritList.aspx">Download Admission Form</a></li> 
+                            <li><a href="PVTDownloadMeritList.aspx">Download Private Admission Form</a></li> 
+                            <li><a href="DocumentVerifiaction.aspx">Document Verification</a></li>
+                            <li><a href="PVTDocumentVerifiaction.aspx">Private Document Verification</a></li>
+                            <li><a href="DownlaodTC.aspx">Download TC</a></li>
+                            <li><a href="DownlaodIDCardData.aspx">Download ID Card Data</a></li>
+                            <%--<li><a href="Admission.aspx">Admission</a></li>--%>
+                            <li><a href="DownloadAdmissionList.aspx">Download Admission List</a></li>
+                            <li><a href="PVTDownloadAdmissionList.aspx">Download Private Admission List</a></li>
+                            <%--<li><a href="DownloadAdmissionListOffice.aspx">Admission List Office Copy</a></li>--%>
+                            <li><a href="CasteWiseReport.aspx">Caste Wise Report</a></li>
+                            <li><a href="SummarizedAdmissionReport.aspx">Summarized Admission Report</a></li>
+                            <li><a href="PaymentStatus.aspx">Payment Status</a></li>
+                            <%--<li><a href="PVTPaymentStatus.aspx">Private Payment Status</a></li>--%>
+                        </ul>
+                    </li>
+
+
+
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link "><span class="pcoded-micon"><i class="feather icon-airplay"></i></span><span class="pcoded-mtext">Exam</span></a>
+                        <ul class="pcoded-submenu">
+                            <%--<li><a href="PrivateDocumentVerifiaction.aspx">Private Document Verification</a></li>--%>
+                            <li><a href="ExamPrivateSummary.aspx">Examinee Summary</a></li>
+                            <li><a href="ExamPrivateDownloadAdmissionList.aspx">Examinee List</a></li>
+                            <li><a href="ExamPrivateClassWiseFeesSummary.aspx">Examinee Class Wise Fees Summary</a></li>
+                            <li><a href="ExamPrivateDateWiseFeesSummary.aspx">Examinee Date Wise Fees Summary</a></li>
+                            <li><a href="examenablecourse.aspx">(Private Students) Enable Disable Course</a></li>
+                            <li><a href="ExamineePaymentStatus.aspx">Examinee Private Payment Status</a></li>
+
+                            <li><a href="ExamGECSubjectMaster.aspx">Exam GEC Subject Master</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link "><span class="pcoded-micon"><i class="feather icon-user"></i></span><span class="pcoded-mtext">Master</span></a>
+                        <ul class="pcoded-submenu">
+                            <li><a href="SubjectMaster.aspx">Subject Master</a></li>
+                            <li><a href="VACSubjectMaster.aspx">VAC Subject Master</a></li>                            
+                            <li><a href="SECSubjectMaster.aspx">SEC Subject Master</a></li> 
+                            <li><a href="GECSubjectMaster.aspx">GEC Subject Master (Mapping)</a></li>
+                            <li><a href="AECSubjectMapping.aspx">AEC Subject Mapping</a></li> 
+                            <li><a href="DSESubjectMapping.aspx">DSE Subject Mapping</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link "><span class="pcoded-micon"><i class="feather icon-bar-chart"></i></span><span class="pcoded-mtext">Reports</span></a>
+                        <ul class="pcoded-submenu">
+                            <%--<li><a href="DownloadSemesterWiseSubject.aspx">Semester Wise Subject Report</a></li>--%>
+                            <li><a href="ClassWiseFeesSummary.aspx">Class Wise Fees Summary</a></li>
+                            <li><a href="PVTClassWiseFeesSummary.aspx">Private Class Wise Fees Summary</a></li>
+                            <li><a href="DateWiseFeesSummary.aspx">Date Wise Fees Summary</a></li>
+                            <li><a href="PVTDateWiseFeesSummary.aspx">Private Date Wise Fees Summary</a></li>
+                            <li><a href="Admissiondischargereport.aspx">Admission Discharge Report</a></li>
+                            <li><a href="OtherfeesstatusSummary.aspx">Regular Other fees status Summary</a></li>
+                            <li><a href="PVTOtherfeesstatusSummary.aspx">Private Other fees status Summary</a></li>
+<li><a href="TcSummary.aspx">TC Report</a></li>
+                        </ul>
+                    </li>
+                    <%
+                                    if (dt_admin.Rows[0]["User_type"].ToString().ToLower()=="admin")
+                                    {
+                                        %>
+                    <li class="nav-item pcoded-hasmenu">
+                        <a href="#!" class="nav-link "><span class="pcoded-micon"><i class="feather icon-settings"></i></span><span class="pcoded-mtext">Settings</span></a>
+                        <ul class="pcoded-submenu">
+                            <li><a href="AdmissionUser.aspx">New User</a></li>
+                            <li><a href="INSTRUCTION.aspx">Instructions</a></li>
+                            <li><a href="ExamInstruction.aspx">Exam Instructions</a></li>
+                            <li><a href="enablecourse.aspx">Enable Disable Course</a></li>
+                            <li><a href="Otherfeesstatus.aspx">Regular Other feess Status</a></li>
+                            <li><a href="PVTOtherfeesstatus.aspx">Private Other feess Status</a></li>
+                            
+                            <li><a href="SubjectMaster.aspx"> Subject Master</a></li>
+                            <li><a href="SubjectCourseMapping.aspx"> Subject Course Mapping</a></li>
+                            <%--<li><a href="ExtraActivityCategory.aspx">Extra Activity Category</a></li>
+                            <li><a href="ExtraActivity.aspx">Extra Activity</a></li>--%>
+                            <li><a href="AddSubject.aspx"> Pre Subjects</a></li>
+                            <li><a href="Bankname.aspx"> Bank Name</a></li>
+                            <li><a href="YearMaster.aspx">Year Master</a></li>
+                            <li><a href="AdmissionFeesDetails.aspx">Fees Details</a></li>
+                        </ul>
+                    </li>
+                     <%
+                                    }
+                                %>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- [ navigation menu ] end -->
+
+    <!-- [ Header ] start -->
+    <header class="navbar pcoded-header navbar-expand-lg header-blue navbar-light">
+        <div class="m-header">
+            <a class="mobile-menu" id="mobile-collapse" href="#!"><span></span></a>
+            <a href="#!" class="b-brand">
+                <!-- ========   change your logo hear   ============ -->
+                <img src="assets/images/logo.png" alt="" class="logo">
+
+            </a>
+            <a href="#!" class="mob-toggler">
+                <i class="feather icon-more-vertical"></i>
+            </a>
+        </div>
+        <div class="collapse navbar-collapse">
+            
+            <ul class="navbar-nav ml-auto">
+                <li style="font-weight: 800;color: white;"><%= dt_admin.Rows[0]["User_fullname"].ToString()%></li>
+                <li>
+                    <div class="dropdown drp-user">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <i class="feather icon-user" style="font-weight: 800;color: white;"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right profile-notification">
+                            <ul class="pro-body">
+                                <li><a href="ChangePassword.aspx" class="dropdown-item"><i class="feather icon-lock"></i> Change Password</a></li>
+                                <li><a href="Logout.aspx" class="dropdown-item"><i class="feather icon-log-out"></i> Logout</a></li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <!-- [ Header ] end -->
+
+    <!-- [ Main Content ] start -->
+
+<asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+
+</asp:ContentPlaceHolder>
+<!-- [ Main Content ] end -->
+
+        <!-- Warning Section start -->
+        <!-- Older IE warning message -->
+        <!--[if lt IE 11]>
+            <div class="ie-warning">
+                <h1>Warning!!</h1>
+                <p>You are using an outdated version of Internet Explorer, please upgrade
+                   <br/>to any of the following web browsers to access this website.
+                </p>
+                <div class="iew-container">
+                    <ul class="iew-download">
+                        <li>
+                            <a href="http://www.google.com/chrome/">
+                                <img src="assets/images/browser/chrome.png" alt="Chrome">
+                                <div>Chrome</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.mozilla.org/en-US/firefox/new/">
+                                <img src="assets/images/browser/firefox.png" alt="Firefox">
+                                <div>Firefox</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="http://www.opera.com">
+                                <img src="assets/images/browser/opera.png" alt="Opera">
+                                <div>Opera</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.apple.com/safari/">
+                                <img src="assets/images/browser/safari.png" alt="Safari">
+                                <div>Safari</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="http://windows.microsoft.com/en-us/internet-explorer/download-ie">
+                                <img src="assets/images/browser/ie.png" alt="">
+                                <div>IE (11 & above)</div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <p>Sorry for the inconvenience!</p>
+            </div>
+        <![endif]-->
+        <!-- Warning Section Ends -->
+
+        <!-- Required Js -->
+        <script src="assets/js/vendor-all.min.js"></script>
+        <script src="assets/js/plugins/bootstrap.min.js"></script>
+        <script src="assets/js/ripple.js"></script>
+        <script src="assets/js/pcoded.min.js"></script>
+    	
+
+
+    <!-- prism Js -->
+    <script src="assets/js/plugins/prism.js"></script>
+
+    
+
+
+
+    <script src="assets/js/horizontal-menu.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#pcoded").pcodedmenu({
+                themelayout: 'horizontal',
+                MenuTrigger: 'hover',
+                SubMenuTrigger: 'hover',
+            });
+        });
+    </script>
+
+    <script src="assets/js/analytics.js"></script>
+    <!-- highchart chart -->
+<script src="assets/js/plugins/highcharts.js"></script>
+<script src="assets/js/plugins/highcharts-3d.js"></script>
+<script src="assets/js/pages/chart-highchart-custom.js"></script>
+</form>
+</body>
+</html>

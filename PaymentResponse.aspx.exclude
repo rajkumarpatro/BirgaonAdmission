@@ -1,0 +1,224 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="PaymentResponse.aspx.cs" Inherits="PaymentResponse" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon, Raipur Chhattisgarh</title>
+
+
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Phoenixcoded" />
+    <meta name="keywords" content=", Responsive, Landing, Bootstrap, App, Template, Mobile, iOS, Android, apple, creative app" />
+    <meta name="author" content="Phoenixcoded" />
+
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon" />
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon" />
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="assets/icon/icofont/css/icofont.css" />
+
+    <link rel="stylesheet" type="text/css" href="assets/icon/simple-line-icons/css/simple-line-icons.css" />
+
+    <link rel="stylesheet" type="text/css" href="assets/plugins/bootstrap/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" type="text/css" href="assets/css/main.css" />
+
+    <link rel="stylesheet" type="text/css" href="assets/css/responsive.css" />
+
+    <link rel="stylesheet" type="text/css" href="assets/css/color/color-1.min.css" id="color" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="wrapper">
+
+
+            <%--<asp:UpdatePanel ID="UpdatePanel2" runat="server">
+<ContentTemplate>--%>
+            <div class="container-fluid" style="margin-top: 15px;">
+
+
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-block">
+                                <div class="md-card-block">
+                                    <div class="row">
+                                        <div class="col-md-3">&nbsp;</div>
+                                        <div class="col-md-6">
+                                            <div class="text-center">
+                                                <a href="examindex.aspx">
+                                                    <img src="assets/images/print_logo.jpg" alt="logo" class="img-fluid"></a>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">&nbsp;</div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table align="center" border="1" bordercolor="black">
+                                                <tr>
+                                                    <td align="center" class="style1">
+                                                        <font size="4"><b>PG-Hosted HTTP</b></font>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <table align="center" border="0" bordercolor="black">
+                                                            <tr>
+                                                                <td colspan="2" align="center">
+                                                                    <font size="4"><b>Transaction Details</b></font>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="trerr" runat="server">
+                                                                <td>Error
+                                                                </td>
+                                                                <td>&nbsp;&nbsp; <b><font size="2" color="red">
+                                                                    <asp:Label ID="lblErr" runat="server" Text="Label"></asp:Label></font> </b>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="trTxn" runat="server">
+                                                                <td>Transaction Status
+                                                                </td>
+                                                                <td>&nbsp;&nbsp; <b><font size="2" color="red">
+                                                                    <asp:Label ID="lbltxnstatus" runat="server" Text="Label"></asp:Label></font>
+                                                                </b>
+                                                                </td>
+                                                            </tr>
+
+
+                                                            <tr>
+                                                                <td>Student Name</td>
+                                                                <td><asp:Label ID="lblname" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+
+
+                                                            <tr>
+                                                                <td>Father Name</td>
+                                                                <td><asp:Label ID="lblfather" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+
+
+                                                            <tr>
+                                                                <td>Registration Id</td>
+                                                                <td><asp:Label ID="lblreg" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+
+
+                                                            <tr id="date" runat="server">
+                                                                <td>Post Date
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lblDate" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="txnrefID" runat="server">
+                                                                <td>Transaction Reference ID
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lbltxnref" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="trackID" runat="server">
+                                                                <td>Mrch Track ID
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lbltrackid" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="txnID" runat="server">
+                                                                <td>
+                                                                    <b>Transaction ID</b>
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lbltransid" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="txnamount" runat="server">
+                                                                <td>Transaction Amount
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lblAmt" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+
+
+                                                            <%--<tr id="Udf6"  runat="server">
+                        <td>
+                            Merchant Name
+                        </td>
+                        <td>
+                            &nbsp;&nbsp;<asp:Label ID="lblUdf6" runat="server" Text="Label"></asp:Label>
+                        </td>
+                    </tr>
+
+                     <tr id="Udf7"  runat="server">
+                        <td>
+                            Customer Name
+                        </td>
+                        <td>
+                            &nbsp;&nbsp;<asp:Label ID="lblUdf7" runat="server" Text="Label"></asp:Label>
+                        </td>
+                    </tr>--%>
+
+
+                                                            <%--<tr>
+                        <td>
+                            UDF5
+                        </td>
+                        <td>
+                            &nbsp;&nbsp;<asp:Label ID="lblUDF5" runat="server" Text="Label"></asp:Label>
+                        </td>
+                    </tr>--%>
+                                                            <tr id="txnpymntid" runat="server">
+                                                                <td>Payment ID
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lblpymtid" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="txnpymtmode" runat="server">
+                                                                <td>Payment Mode
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lblpymtmode" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="txncardtype" runat="server">
+                                                                <td>Card Type
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lblcardtype" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="txncardnum" runat="server">
+                                                                <td>Card number
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lblcardnum" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="txncrdhldrname" runat="server">
+                                                                <td>Cardholder Name
+                                                                </td>
+                                                                <td>&nbsp;&nbsp;<asp:Label ID="lblcrdhldrname" runat="server" Text="Label"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

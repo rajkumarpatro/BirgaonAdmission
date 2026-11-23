@@ -1,0 +1,297 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Home.master.cs" Inherits="Home" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon, Raipur Chhattisgarh</title>
+
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya has been a beacon of excellence in education, fostering intellectual growth, innovation, and character development."/>
+    <meta name="keywords" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon Raipur Chhattisgarh, शहीद नंदकुमार पटेल शासकीय महाविद्यालय बीरगांव रायपुर छत्तीसगढ़, snkp.ac.in, www.snkp.ac.in, 
+    snkp, Shaheed Nandkumar Patel Govt College, Shaheed Nandkumar Patel Govt College in Raipur, Shaheed Nandkumar Patel Govt College Birgaon, Shaheed Nandkumar Patel Govt College in Birgaon, Shaheed Nandkumar Patel Govt College Birgaon in Raipur, Shaheed Nandkumar Patel, College Birgaon in Raipur, Govt College Birgaon in Raipur, Shaskiya Mahavidyalaya Birgaon, Shaskiya Mahavidyalaya, Shaskiya Mahavidyalaya Raipur, Shaskiya Mahavidyalaya Chhattisgarh, Govt College Raipur, Govt College Birgaon, University in Raipur, Chhattisgarh."/>
+    <meta name="author" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon, Raipur Chhattisgarh" />
+    <!-- Favicon icon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon"/>
+
+    <!--Custom Css-->
+    <link href="Custom/Css/Custom.css" rel="stylesheet" />
+
+    <!-- data tables css -->
+    <link rel="stylesheet" href="assets/css/plugins/dataTables.bootstrap4.min.css">
+
+    <!-- prism css -->
+    <link rel="stylesheet" href="assets/css/plugins/prism-coy.css">
+
+    <!-- vendor css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+
+   
+
+    <!-- Required Js -->
+        <script src="assets/js/vendor-all.min.js"></script>
+        <script src="assets/js/plugins/bootstrap.min.js"></script>
+        <script src="assets/js/ripple.js"></script>
+        <script src="assets/js/pcoded.min.js"></script>
+    
+    <style type="text/css">
+        .blinking {
+            animation: blinkingText 0.8s infinite;
+        }
+
+        @keyframes blinkingText {
+            0% {
+                color: #f00;
+            }
+
+            25% {
+                color: #f00;
+            }
+
+            49% {
+                color: #f00;
+            }
+
+            50% {
+                color: #f00;
+            }
+
+            99% {
+                color: transparent;
+            }
+
+            75% {
+                color: transparent;
+            }
+
+            100% {
+                color: transparent;
+            }
+        }
+    </style>
+    <style>
+        /* Header Logo Section */
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+}
+
+/* Logo Image */
+.header-logo img {
+    max-width: 100px;
+    height: auto;
+}
+
+/* Remove Link Style */
+.custom-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.custom-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Text Section */
+.logo-text {
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* College Name */
+.main-heading {
+    font-size: 22px;
+    font-weight: 700;
+    color: #003366;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Hindi Name */
+.sub-heading1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #800000;
+}
+
+/* UGC Info */
+.sub-heading2 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+}
+
+/* University & AISHE */
+.sub-heading3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #006400;
+}
+
+.sub-heading3 b {
+    color: #d32f2f;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .main-heading {
+        font-size: 18px;
+    }
+
+    .sub-heading1 {
+        font-size: 15px;
+    }
+
+    .sub-heading2,
+    .sub-heading3 {
+        font-size: 13px;
+    }
+
+    .header-logo img {
+        max-width: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-logo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-logo img {
+        margin-bottom: 10px;
+    }
+
+    .main-heading {
+        font-size: 16px;
+    }
+
+    .sub-heading1 {
+        font-size: 14px;
+    }
+
+    .sub-heading2,
+    .sub-heading3 {
+        font-size: 12px;
+    }
+}
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+        <div class="wrapper">
+            <div class="container-fluid" style="margin-top: 15px;">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-block">
+                                <div class="md-card-block">
+
+                                    <div class="row">
+                                        <div class="col-md-3">&nbsp;</div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center header-logo">
+                                                <a href="index.aspx">
+                                                    <img src="assets/images/favicon.png" class="img-fluid me-3" alt="शहीद नंदकुमार पटेल शासकीय महाविद्यालय बीरगांव रायपुर छत्तीसगढ़" title="शहीद नंदकुमार पटेल शासकीय महाविद्यालय बीरगांव रायपुर छत्तीसगढ़"
+                                                        style="max-width: 100px;"/>
+                                                </a>
+                                                <div class="text-center logo-text">
+                                                    <a href="index.aspx" class="custom-link">
+                                                        <span class="d-block main-heading" style="font-size: 18px;">Shaheed Nand Kumar Patel Government College Birgaon Raipur (C.G.) </span>
+                                                        <span class="d-block sub-heading3">Affiliated to Pt. RaviShankar University, Raipur (C.G.)</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">&nbsp;</div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-12 text-center">
+                                            <%
+                                                object str_year = "";
+                                                string str_yeartext = "";
+                                                str_year= sql_operations.EnabledYear();
+
+                                                if (str_year != null)
+                                                {
+                                                    str_yeartext = str_year + "-" + (Convert.ToInt32(str_year) + 1).ToString();
+                                                }
+                                                else
+                                                {
+                                                    Response.Redirect("admissionclosed.aspx");
+                                                }
+
+                                                string workmode = Connection.workMode();
+                                            %>
+                                            <h5 style="color:#000;font-weight:700;">APPLICATION FORM FOR ADMISSION SESSION – <%= str_yeartext %></h5>
+                                            <%
+                                                if(workmode=="Test Mode")
+                                                {
+                                                    %>
+                                                        <h1 class="blinking"><%= workmode %></h1>
+                                                    <%
+                                                }
+                                            %>
+                                        </div>
+                                    </div>
+                                    <%--<div class="row">
+                                        <div class="col-md-12 text-center">
+                                            <p class="text-danger">
+                                                Note: Please fill the form in English, (*) are mandatory fields.<br />
+                                                Please read the instruction carefully before submitting your application form
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <hr />--%>
+                                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                    </asp:ContentPlaceHolder>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+    </form>
+</body>
+
+   <%-- <!-- prism Js -->
+        <script src="assets/js/plugins/prism.js"></script>
+        <script src="assets/js/horizontal-menu.js"></script>
+        <script>
+            $(document).ready(function () {
+                $("#pcoded").pcodedmenu({
+                    themelayout: 'horizontal',
+                    MenuTrigger: 'hover',
+                    SubMenuTrigger: 'hover',
+                });
+            });
+        </script>
+
+        <script src="assets/js/analytics.js"></script>--%>
+
+<!-- Input mask Js -->
+<script src="assets/js/plugins/jquery.mask.min.js"></script>
+<!-- form-picker-custom Js -->
+<script src="assets/js/pages/form-masking-custom.js"></script>
+
+    
+</html>

@@ -1,0 +1,216 @@
+﻿using com.fss.plugin.bob;
+using DotNetPlugin;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class PaymentResponse : System.Web.UI.Page
+{
+    logs writelog = new logs();
+    SendMsg msg = new SendMsg();
+    UIHelper uiHelper = new UIHelper();
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        try
+        {
+
+            iPayPipe obj1 = new iPayPipe();
+            string Path = Server.MapPath("file");
+            string resourcePath = "";
+            string aliasName = "";
+
+
+
+            System.IO.StreamReader myFile = new System.IO.StreamReader(Path + "\\fssHostedHttp.txt");
+            string myString = myFile.ReadToEnd();
+            string strresourcepath = myString.Substring(myString.IndexOf("gateway.resource.path="), (myString.IndexOf("gateway.terminal.alias=") - myString.IndexOf("gateway.resource.path="))).Trim();
+            resourcePath = strresourcepath.Substring(strresourcepath.IndexOf('=') + 1);
+            string stralias = myString.Substring(myString.IndexOf("gateway.terminal.alias="), (myString.IndexOf("gateway.Institute.alias=") - myString.IndexOf("gateway.terminal.alias="))).Trim();
+            aliasName = stralias.Substring(stralias.IndexOf('=') + 1);
+            myFile.Close();
+            obj1.setAlias(aliasName);
+            obj1.setResourcePath(resourcePath);
+            obj1.setKeystorePath(resourcePath);
+
+
+
+            string StrTrandata = "";
+            string response = Request.Form.ToString();
+
+            writelog.AppActivityLogFile("Response from PG to Merchant:", response);
+
+
+            string errorText = !String.IsNullOrEmpty(Request.Form["ErrorText"]) ? Request.Form["ErrorText"] : !String.IsNullOrEmpty(Request.QueryString.Get("ErrorText")) ? Request.QueryString.Get("ErrorText") : "";
+
+
+            // if (Request.Form["ErrorText"] != null && Request.Form["ErrorText"].ToString() != "") // generic error any terminal mismatch etc
+            if (!String.IsNullOrEmpty(errorText))
+            {
+
+                lblErr.Visible = true;
+                //lblErr.Text = Request.Form["ErrorText"];
+                lblErr.Text = errorText;
+                //lbltxnstatus.Visible = false;
+                //lblDate.Visible = false;
+                //lblAmt.Visible = false;
+                //lbltransid.Visible = false;
+                //lbltrackid.Visible = false;
+                //lbltxnref.Visible = false;
+                trTxn.Visible = false;
+                date.Visible = false;
+                txnrefID.Visible = false;
+                trackID.Visible = false;
+                txnID.Visible = false;
+                txnamount.Visible = false;
+
+            }
+            else
+            {
+
+                // if (Request.Form["trandata"] != null && Request.Form["trandata"] != "")
+                // StrTrandata = Request.Form["trandata"];
+                // int a = obj1.parseEncryptedResult(StrTrandata);
+
+                if (!String.IsNullOrEmpty(Request.Form["trandata"]))
+                {
+                    StrTrandata = Request.Form["trandata"];
+                }
+
+                else if (!String.IsNullOrEmpty(Request.QueryString.Get("trandata")))
+                {
+                    StrTrandata = Request.QueryString.Get("trandata");
+                }
+
+
+                if (!String.IsNullOrEmpty(StrTrandata))
+                {
+                    int a = obj1.parseEncryptedRequest(StrTrandata);
+
+                    writelog.AppActivityLogFile("parseEncryptedRequest Status:", a.ToString());
+
+                    if (a == 0)
+                    {
+                        // lblErr.Visible = true;
+                        // lblErr.Text = obj1.getError_text();
+                        // lblErr.Text = obj1.getError();
+                        trerr.Visible = false;
+                        lbltxnstatus.Text = obj1.getResult();
+                        lblDate.Text = obj1.getDate();
+                        lblAmt.Text = obj1.getAmt();
+                        lbltransid.Text = obj1.getTransId();
+                        lbltrackid.Text = obj1.getTrackId();
+                        lbltxnref.Text = obj1.getRef();
+                        // lblUdf6.Text = obj1.getUdf6();
+                        //lblUdf7.Text = obj1.getUdf7();
+                        lblpymtmode.Text = obj1.getPmntmode();
+                        lblcardtype.Text = obj1.getType();
+                        lblcardnum.Text = obj1.getCard();
+                        lblcrdhldrname.Text = obj1.getMember();
+                        lblpymtid.Text = obj1.getPaymentId();
+
+                        lblname.Text = obj1.getUdf7();//Customer Name
+                        lblfather.Text = obj1.getUdf14();//FATHER_NAME
+                        lblreg.Text = obj1.getUdf15();//REGISTRATION_ID
+                        string mobile = obj1.getUdf9();//Mobile no.
+                        string pwd = obj1.getUdf16();//RPASSWORD
+
+                        if (lbltxnstatus.Text == "CAPTURED")
+                        {
+                            //Update Registraion Table
+                            string str_update = @"UPDATE TBL_REGISTRATION SET FEESPAID='YES', FEESDATE=GETDATE(),TRANSACTIONID='" + lbltrackid.Text + "' WHERE REGISTRATION_ID=" + lblreg.Text + "";
+                            SqlHelper.ExecuteNonQuery(Connection.My_Connection(), CommandType.Text, str_update);
+
+                            //Update Transaction Table
+                            string str_update_transaction = @"UPDATE TBL_REGISTRATION_TRANSACTION SET TRANSACTION_CHECK=1,TRANSACTION_STATUS='SUCCESS',TRANSACTION_END=GETDATE(),TRANSACTION_IN_PROCESS=1 WHERE REGISTRATION_ID=" + lblreg.Text + " and TRANSACTIONID='" + lbltrackid.Text + "'";
+                            SqlHelper.ExecuteNonQuery(Connection.My_Connection(), CommandType.Text, str_update_transaction);
+
+                            if (pwd != "Annual Special Exam")
+                            {
+                                msg.Send(mobile, "" + lblname.Text + " Father- " + lblfather.Text + ". Payment Successful, Transaction ID is :" + lbltrackid.Text + ", Your Login ID: " + mobile + "");//VYT Exam Payment Success
+
+                                Response.Redirect("ExamPayment.aspx?rid=" + uiHelper.encrypt(lblreg.Text));
+                            }
+                            else
+                            {
+                                msg.Send(mobile, "" + lblname.Text + " Father- " + lblfather.Text + ". Payment Successful, Transaction ID is :" + lbltrackid.Text + ", Your Login ID: " + mobile + "");
+                                Response.Redirect("SpecialExamPayment.aspx?rid=" + uiHelper.encrypt(lblreg.Text));
+                            }
+                        }
+                        else
+                        {
+                            //Update Transaction Table
+                            if (lbltxnstatus.Text != "" && lbltxnstatus.Text!=null)
+                            {
+                                int transcationcheck = 1;
+                                if (lbltxnstatus.Text == "IPAY0100263 - Transaction details not available.")
+                                {
+                                    transcationcheck = 0;
+                                }
+
+                                string str_update_transaction = @"UPDATE TBL_REGISTRATION_TRANSACTION SET TRANSACTION_CHECK="+transcationcheck+",TRANSACTION_STATUS='" + lbltxnstatus.Text + "',TRANSACTION_END=GETDATE(),TRANSACTION_IN_PROCESS=1 WHERE REGISTRATION_ID=" + lblreg.Text + " and TRANSACTIONID='" + lbltrackid.Text + "'";
+                                SqlHelper.ExecuteNonQuery(Connection.My_Connection(), CommandType.Text, str_update_transaction);
+
+                            }
+                            
+                        }
+                    }
+                    else
+                    {
+                        lblErr.Visible = true;
+                        lblErr.Text = obj1.getError_text();
+                        trTxn.Visible = false;
+                        date.Visible = false;
+                        txnrefID.Visible = false;
+                        trackID.Visible = false;
+                        txnID.Visible = false;
+                        txnamount.Visible = false;
+
+                        lbltrackid.Text = obj1.getTrackId();
+                        lblname.Text = obj1.getUdf7();//Customer Name
+                        lblfather.Text = obj1.getUdf14();//FATHER_NAME
+                        lblreg.Text = obj1.getUdf15();//REGISTRATION_ID
+
+                        //Update Transaction Table
+                        string str_update_transaction = @"UPDATE TBL_REGISTRATION_TRANSACTION SET TRANSACTION_IN_PROCESS=1 WHERE REGISTRATION_ID=" + lblreg.Text + " and TRANSACTIONID='" + lbltrackid.Text + "'";
+                        SqlHelper.ExecuteNonQuery(Connection.My_Connection(), CommandType.Text, str_update_transaction);
+                    }
+
+                }
+                else
+                {
+                    lblErr.Visible = true;
+                    lblErr.Text = "Trandata is Empty or Null";
+                    // lblErr.Text = obj1.getError_text();
+                    trTxn.Visible = false;
+                    date.Visible = false;
+                    txnrefID.Visible = false;
+                    trackID.Visible = false;
+                    txnID.Visible = false;
+                    txnamount.Visible = false;
+
+                    lbltrackid.Text = obj1.getTrackId();
+                    lblname.Text = obj1.getUdf7();//Customer Name
+                    lblfather.Text = obj1.getUdf14();//FATHER_NAME
+                    lblreg.Text = obj1.getUdf15();//REGISTRATION_ID
+                    //Update Transaction Table
+                    string str_update_transaction = @"UPDATE TBL_REGISTRATION_TRANSACTION SET TRANSACTION_IN_PROCESS=1 WHERE REGISTRATION_ID=" + lblreg.Text + " and TRANSACTIONID='" + lbltrackid.Text + "'";
+                    SqlHelper.ExecuteNonQuery(Connection.My_Connection(), CommandType.Text, str_update_transaction);
+                }
+            }
+
+            // obj1.parsetrandata(c);
+
+        }
+
+        catch (Exception ex)
+        {
+            ex.ToString();
+
+            writelog.ExceptionLogFile("Exception in HostedResult singlestep ", ex.Message.ToString());
+        }
+    }
+}

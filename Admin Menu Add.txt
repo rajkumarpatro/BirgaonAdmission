@@ -1,0 +1,24 @@
+<li class="nav-item pcoded-hasmenu">
+                            <a href="#!" class="nav-link "><span class="pcoded-micon"><i class="feather icon-layout"></i></span><span class="pcoded-mtext">Reports</span></a>
+                            <ul class="pcoded-submenu">
+                                <li class="pcoded-hasmenu">
+                                    <a href="#!">Book List</a>
+                                    <ul class="pcoded-submenu">
+                                        <li><a href="Lib_Total_Book_Reports.aspx" >Total Books</a></li>
+                                        <li><a href="Lib_Subject_Wise_Reports.aspx" >Subject Wise</a></li>
+                                        <li><a href="Lib_Title_Wise_Reports.aspx" >Title Wise</a></li>
+                                        <li><a href="Lib_Author_Wise_Reports.aspx" >Author Wise</a></li>
+                                        <li><a href="Lib_Publisher_Wise_Reports.aspx" >Publisher Wise</a></li>
+                                        <li><a href="Lib_Year_Wise_Reports.aspx" >Year Wise</a></li>
+                                        <li><a href="Lib_Rank_Wise_Reports.aspx" >Rank Wise</a></li>
+                                        <li><a href="Lib_Books_Stock_Reports.aspx" >Books Stock</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="Lib_Staff_List_Reports.aspx" >Staff List</a></li>
+                                <li><a href="Lib_Students_List_Reports.aspx" >Students List</a></li>
+                                <li><a href="Lib_Defaulters_Reports.aspx" >Defaulters</a></li>
+                                <li><a href="Lib_Daliy_Reports.aspx" >Daliy Reports</a></li>
+                                <li><a href="Lib_Issue_Return_Reports.aspx">Issue Return Reports</a></li>
+                              
+                            </ul>
+                        </li>

@@ -1,0 +1,180 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Print.master.cs" Inherits="Print" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon, Raipur Chhattisgarh</title>
+
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya has been a beacon of excellence in education, fostering intellectual growth, innovation, and character development."/>
+    <meta name="keywords" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon Raipur Chhattisgarh, शहीद नंदकुमार पटेल शासकीय महाविद्यालय बीरगांव रायपुर छत्तीसगढ़, snkp.ac.in, www.snkp.ac.in, 
+    snkp, Shaheed Nandkumar Patel Govt College, Shaheed Nandkumar Patel Govt College in Raipur, Shaheed Nandkumar Patel Govt College Birgaon, Shaheed Nandkumar Patel Govt College in Birgaon, Shaheed Nandkumar Patel Govt College Birgaon in Raipur, Shaheed Nandkumar Patel, College Birgaon in Raipur, Govt College Birgaon in Raipur, Shaskiya Mahavidyalaya Birgaon, Shaskiya Mahavidyalaya, Shaskiya Mahavidyalaya Raipur, Shaskiya Mahavidyalaya Chhattisgarh, Govt College Raipur, Govt College Birgaon, University in Raipur, Chhattisgarh."/>
+    <meta name="author" content="Shaheed Nandkumar Patel Shaskiya Mahavidyalaya Birgaon, Raipur Chhattisgarh" />
+    <!-- Favicon icon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon"/>
+
+    <!--Custom Css-->
+    <link href="Custom/Css/Custom.css" rel="stylesheet" />
+
+    <!-- data tables css -->
+    <link rel="stylesheet" href="assets/css/plugins/dataTables.bootstrap4.min.css">
+
+    <!-- prism css -->
+    <link rel="stylesheet" href="assets/css/plugins/prism-coy.css">
+
+    <!-- vendor css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+
+   
+
+    <!-- Required Js -->
+        <script src="assets/js/vendor-all.min.js"></script>
+        <script src="assets/js/plugins/bootstrap.min.js"></script>
+        <script src="assets/js/ripple.js"></script>
+        <script src="assets/js/pcoded.min.js"></script>
+    
+    <style type="text/css">
+        .blinking {
+            animation: blinkingText 0.8s infinite;
+        }
+
+        @keyframes blinkingText {
+            0% {
+                color: #f00;
+            }
+
+            25% {
+                color: #f00;
+            }
+
+            49% {
+                color: #f00;
+            }
+
+            50% {
+                color: #f00;
+            }
+
+            99% {
+                color: transparent;
+            }
+
+            75% {
+                color: transparent;
+            }
+
+            100% {
+                color: transparent;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+        <div class="wrapper">
+            <div class="container-fluid" style="margin-top: 15px;">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-block">
+                                <div class="md-card-block">
+
+                                    <div class="row">
+                                        <div class="col-md-3">&nbsp;</div>
+                                        <div class="col-md-6">
+                                            <div class="text-center">
+                                                <a href="admissionindex.aspx">
+                                                    <img src="assets/images/logo-blue.png" alt="logo" class="img-fluid"></a>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">&nbsp;</div>
+                                    </div>
+                                    <br />
+                                    <div class="row">
+                                        <div class="col-md-12 text-center">
+                                            <%
+                                                object str_year = "";
+                                                string str_yeartext = "";
+                                                str_year= sql_operations.EnabledYear();
+
+                                                if (str_year != null)
+                                                {
+                                                    str_yeartext = str_year + "-" + (Convert.ToInt32(str_year) + 1).ToString();
+                                                }
+                                                else
+                                                {
+                                                    Response.Redirect("admissionclosed.aspx");
+                                                }
+
+                                                string workmode = Connection.workMode();
+                                            %>
+                                            <h5>APPLICATION FORM FOR COLLEGE FEES (EXAM) SESSION – <%= str_yeartext %></h5>
+                                            <%
+                                                if(workmode=="Test Mode")
+                                                {
+                                                    %>
+                                                        <h1 class="blinking"><%= workmode %></h1>
+                                                    <%
+                                                }
+                                            %>
+                                        </div>
+                                    </div>
+                                    <%--<div class="row">
+                                        <div class="col-md-12 text-center">
+                                            <p class="text-danger">
+                                                Note: Please fill the form in English, (*) are mandatory fields.<br />
+                                                Please read the instruction carefully before submitting your application form
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <hr />--%>
+                                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                    </asp:ContentPlaceHolder>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+    </form>
+</body>
+
+   <%-- <!-- prism Js -->
+        <script src="assets/js/plugins/prism.js"></script>
+        <script src="assets/js/horizontal-menu.js"></script>
+        <script>
+            $(document).ready(function () {
+                $("#pcoded").pcodedmenu({
+                    themelayout: 'horizontal',
+                    MenuTrigger: 'hover',
+                    SubMenuTrigger: 'hover',
+                });
+            });
+        </script>
+
+        <script src="assets/js/analytics.js"></script>--%>
+
+<!-- Input mask Js -->
+<script src="assets/js/plugins/jquery.mask.min.js"></script>
+<!-- form-picker-custom Js -->
+<script src="assets/js/pages/form-masking-custom.js"></script>
+
+    
+</html>
