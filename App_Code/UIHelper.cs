@@ -394,7 +394,18 @@ public void setPrivateEnabledClass(DropDownList admissionclass, string CourseTyp
         admissionclass.Items.Insert(0, new ListItem("Select", "0"));
     }
 
-public int GetCourseIdFromExamFeesByExamName(string course)
+    public void SetAnnualExamsClass(DropDownList admissionclass, string CourseType)
+    {
+        DataTable dt_coursetype = SqlHelper.ExecuteDataTable(Connection.My_Connection(), CommandType.Text, "select distinct(COURSE_NAME) as COURSE_NAME from TBL_ANUAL_EXAM_FEES where ENABLE='Yes' and COURSE_TYPE='" + CourseType + "' order by COURSE_NAME");
+        admissionclass.Items.Clear();
+        for (int i = 0; i < dt_coursetype.Rows.Count; i++)
+        {
+            admissionclass.Items.Add(new ListItem(dt_coursetype.Rows[i]["COURSE_NAME"].ToString(), dt_coursetype.Rows[i]["COURSE_NAME"].ToString()));
+        }
+        admissionclass.Items.Insert(0, new ListItem("Select", "0"));
+    }
+
+    public int GetCourseIdFromExamFeesByExamName(string course)
     {
         string str_query = @"SELECT DISTINCT(COURSE_ID) FROM TBL_EXAM_FEES WHERE COURSE_NAME='" + course + "'";
         return Convert.ToInt32(SqlHelper.ExecuteScalar(Connection.My_Connection(), CommandType.Text, str_query));
