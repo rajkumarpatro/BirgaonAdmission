@@ -30,3 +30,4 @@ Desktop.ini
 $RECYCLE.BIN/
 *.onetoc2
 *.tmp
+/Web.config
