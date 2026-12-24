@@ -404,7 +404,7 @@ public void setPrivateEnabledClass(DropDownList admissionclass, string CourseTyp
         }
         admissionclass.Items.Insert(0, new ListItem("Select", "0"));
     }
-
+     
     public int GetCourseIdFromExamFeesByExamName(string course)
     {
         string str_query = @"SELECT DISTINCT(COURSE_ID) FROM TBL_EXAM_FEES WHERE COURSE_NAME='" + course + "'";
@@ -479,6 +479,18 @@ public void setPrivateEnabledClass(DropDownList admissionclass, string CourseTyp
             gender.Items.Add(new ListItem(UIHelper.GENDER[i], UIHelper.GENDER[i]));
         }
     }
+
+    public void BindStudentType(DropDownList ddl)
+    {
+        ddl.Items.Clear();
+        ddl.Items.Add(new ListItem("-- छात्र का प्रकार चुनें --", ""));
+        ddl.Items.Add(new ListItem("नियमित (Regular)", "REGULAR"));
+        ddl.Items.Add(new ListItem("पूर्व नियमित (Ex-Regular)", "EX-REGULAR"));
+        ddl.Items.Add(new ListItem("प्राइवेट (Private)", "PRIVATE"));
+        ddl.Items.Add(new ListItem("पूरक (Supplementary)", "SUPPLYMENTRY"));
+    }
+
+
 
     public void setYesNo(DropDownList yesno)
     {

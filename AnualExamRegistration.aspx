@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Exam.master" EnableEventValidation="false" AutoEventWireup="true" CodeFile="AnualExamRegistration.aspx.cs" Inherits="AnualExamRegistration" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/AnualExam.master" EnableEventValidation="false" AutoEventWireup="true" CodeFile="AnualExamRegistration.aspx.cs" Inherits="AnualExamRegistration" %>
 
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
@@ -45,7 +45,7 @@
         <Triggers>
             <asp:AsyncPostBackTrigger ControlID="ddl_admissionclasstype" />
             <asp:AsyncPostBackTrigger ControlID="ddl_admissionclass" />
-            <asp:AsyncPostBackTrigger ControlID="ddl_part" />
+            <asp:AsyncPostBackTrigger ControlID="ddl_YEAR" />
             <asp:AsyncPostBackTrigger ControlID="ddl_gender" />
             <asp:AsyncPostBackTrigger ControlID="ddl_category" />            
             
@@ -63,6 +63,8 @@
                                             ENV-
                     <asp:Label ID="ENV" runat="server" Text="0"></asp:Label>
                         
+                        +                         FORWARDING-
+<asp:Label ID="FORWARDING_FEES" runat="server" Text="0"></asp:Label>
                         + 
                                             PRACTICAL-
                     <asp:Label ID="PRACTICAL" runat="server" Text="0"></asp:Label>= TOTAL- <asp:Label ID="TOTAL1" runat="server" Text="0"></asp:Label><br /></strong>
@@ -80,6 +82,7 @@
                 </div>
             </div>
             <span class="blinking font-weight-bold"> परीक्षार्थी विश्वविद्यालय आवेदन क्र. में अपने रोल नंबर की प्रविष्टि करें।</span> <span class="text-danger">*</span><br/></br/>
+            <span class="blinking font-weight-bold"> कृपया छात्र का प्रकार चुनें: नियमित (REGULAR .), पूर्व नियमित (Ex-REGULAR.), प्राइवेट (Private) या पूरक (Supplementary), उसके बाद आगे बढ़ें।</span> <span class="text-danger">*</span><br/></br/>
             <h6 class="text-primary">Exam Class Details</h6>
             <div class="row">
                 <div class="col-sm-2">
@@ -103,6 +106,12 @@
                         <asp:DropDownList ID="ddl_YEAR" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddl_YEAR_SelectedIndexChanged" CssClass="form-control" ClientIDMode="Static">
                         </asp:DropDownList>
 
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="form-group fill">
+                        <label>छात्र का प्रकार चुनें<span class="text-danger">*</span></label>
+                        <asp:DropDownList ID="ddl_StudentType" runat="server" CssClass="form-control"></asp:DropDownList>
                     </div>
                 </div>
                 <div class="col-sm-3">
