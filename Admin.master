@@ -71,7 +71,7 @@
                             <li><a href="StudentRegistration.aspx">Student Registration</a></li>
                             <li><a href="EditApplication.aspx">Edit Register Application</a></li>
                             <li><a href="ExamRegistration.aspx">Private Student Registration</a></li>
-                            <li><a href="EditPrivateApplication.aspx">Edit Register Private Application</a></li>
+                            <li><a href="EditPrivateApplication.aspx">Edit Register Private Application</a></li> 
                         </ul>
                     </li>
 
@@ -81,9 +81,10 @@
                         <a href="#!" class="nav-link "><span class="pcoded-micon"><i class="feather icon-airplay"></i></span><span class="pcoded-mtext">Admission</span></a>
                         <ul class="pcoded-submenu">
                             <%--<li><a href="StudentRegistrationPart1.aspx">Registration For 1st Year</a></li>--%>
+                            <li><a href="AnualExamDocumentVerifiaction.aspx">Anual Exam Document Verification</a></li>
                             <li><a href="DownloadMeritList.aspx">Download Admission Form</a></li> 
                             <li><a href="PVTDownloadMeritList.aspx">Download Private Admission Form</a></li> 
-                            <li><a href="DocumentVerifiaction.aspx">Document Verification</a></li>
+                            <li><a href="DocumentVerifiaction.aspx">Document Verification</a></li> 
                             <li><a href="PVTDocumentVerifiaction.aspx">Private Document Verification</a></li>
                             <li><a href="DownlaodTC.aspx">Download TC</a></li>
                             <li><a href="DownlaodIDCardData.aspx">Download ID Card Data</a></li>

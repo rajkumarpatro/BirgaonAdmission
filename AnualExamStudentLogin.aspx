@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Exam.master" AutoEventWireup="true" CodeFile="AnualExamStudentLogin.aspx.cs" Inherits="AnualExamStudentLogin" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/AnualExam.master" AutoEventWireup="true" CodeFile="AnualExamStudentLogin.aspx.cs" Inherits="AnualExamStudentLogin" %>
 
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="asp" %>
 

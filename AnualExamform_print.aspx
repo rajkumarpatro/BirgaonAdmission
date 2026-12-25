@@ -1,5 +1,5 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/AnualExam.master" AutoEventWireup="true" CodeFile="AnualExamform_print.aspx.cs" Inherits="AnualExamform_print" %>
-
+﻿
+<%@ Page Title="" Language="C#" MasterPageFile="~/AnualExam.master" AutoEventWireup="true" CodeFile="AnualExamform_print.aspx.cs" Inherits="AnualExamform_print" %>
 <%@ Import Namespace="System.Data" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
@@ -14,29 +14,43 @@
             width: 100%;
         }
 
-            .innertable td, th {
-                border: 1px solid #000;
-                text-align: left;
-                padding: 3px;
-                font-weight: bold;
-                text-transform: uppercase;
+        .innertable td,
+        .innertable th {
+            border: 1px solid #000;
+            text-align: left;
+            padding: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
             }
+        }
     </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
 
     <% if (dt_details != null && dt_details.Rows.Count > 0)
-        { %>
+       {
+           DataRow dr = dt_details.Rows[0];
+    %>
 
-    <div class="row">
+    <div class="row no-print">
         <div class="col-sm-6 text-uppercase">
-            <asp:Button ID="btn_next" runat="server" CssClass="btn btn-success btn-sm mt-3 has-ripple" Text="Print Your Application" OnClientClick="window.print(); return false;" />
-            <a href="examindex.aspx" class="btn btn-dark btn-sm mt-3 has-ripple">Home</a>
+            <asp:Button ID="btn_next" runat="server"
+                CssClass="btn btn-success btn-sm mt-3 has-ripple"
+                Text="Print Your Application"
+                OnClientClick="window.print(); return false;" />
+
+            <a href="Anualexamindex.aspx" class="btn btn-dark btn-sm mt-3 has-ripple">Home</a>
         </div>
+
         <div class="col-sm-6 text-uppercase">
             <div class="text-right">
-                <h1><%= dt_details.Rows[0]["COURSE_SHORT_NAME"].ToString() %>-<%= dt_details.Rows[0]["YEAR"].ToString() %></h1>
+                <h1><%= Server.HtmlEncode(dr["COURSE_SHORT_NAME"].ToString()) %>-<%= Server.HtmlEncode(dr["YEAR"].ToString()) %></h1>
             </div>
         </div>
     </div>
@@ -47,44 +61,55 @@
                 <tr>
                     <td>&nbsp;</td>
                 </tr>
+
                 <tr>
                     <td>
                         <table class="innertable">
                             <tr valign="top">
                                 <td align="center" style="font-size: 16px;">
-                                    <b>Registration No: <%= dt_details.Rows[0]["REGISTRATION_ID"].ToString() %></b>
+                                    <b>Registration No: <%= Server.HtmlEncode(dr["REGISTRATION_ID"].ToString()) %></b>
                                     <asp:Label runat="server" ID="lbl_id" Visible="false"></asp:Label>
                                 </td>
                                 <td colspan="2" class="text-uppercase" align="center" style="font-size: 16px;">
-                                    <b>Class: <%= dt_details.Rows[0]["COURSE_NAME"].ToString() %> - <%= str_partsem %> <%= dt_details.Rows[0]["YEAR"].ToString() %></b><br />
+                                    <b>Class: <%= Server.HtmlEncode(dr["COURSE_NAME"].ToString()) %> - <%= str_partsem %> <%= Server.HtmlEncode(dr["YEAR"].ToString()) %></b>
+                                    <br />
                                 </td>
                             </tr>
+
                             <tr valign="top">
                                 <td colspan="3">
                                     <h6 style="color: #053eb2; font-weight: 700;">Personal Details</h6>
                                 </td>
                             </tr>
+
                             <tr valign="top">
-                                <td>Uni. Reg. No.: <%= dt_details.Rows[0]["UNIVERSITY_APPILICATION_NO"].ToString() %></td>
-                                <td>Name: <%= dt_details.Rows[0]["STUDENT_NAME"].ToString() %></td>
-                                <td>DOB: <%= dt_details.Rows[0]["DOB"].ToString() %></td>
+                                <td>Uni. Reg. No.: <%= Server.HtmlEncode(dr["UNIVERSITY_APPILICATION_NO"].ToString()) %></td>
+                                <td>Name: <%= Server.HtmlEncode(dr["STUDENT_NAME"].ToString()) %></td>
+                                <td>DOB: <%= Server.HtmlEncode(dr["DOB"].ToString()) %></td>
                             </tr>
+
                             <tr valign="top">
-                                <td>Gender: <%= dt_details.Rows[0]["GENDER"].ToString() %></td>
-                                <td>Father/Guardian/Husband Name: <%= dt_details.Rows[0]["FATHERNAME"].ToString() %></td>
-                                <td>Mother's Name: <%= dt_details.Rows[0]["MOTHERNAME"].ToString() %></td>
+                                <td>Gender: <%= Server.HtmlEncode(dr["GENDER"].ToString()) %></td>
+                                <td>Father/Guardian/Husband Name: <%= Server.HtmlEncode(dr["FATHERNAME"].ToString()) %></td>
+                                <td>Mother's Name: <%= Server.HtmlEncode(dr["MOTHERNAME"].ToString()) %></td>
                             </tr>
+
                             <tr valign="top">
-                                <td>Mobile No.: <%= dt_details.Rows[0]["MOBILENO"].ToString() %></td>
-                                <td colspan="2">Email Id: <%= dt_details.Rows[0]["EMAIL"].ToString() %></td>
+                                <td>Mobile No.: <%= Server.HtmlEncode(dr["MOBILENO"].ToString()) %></td>
+                                <td colspan="2">Email Id: <%= Server.HtmlEncode(dr["EMAIL"].ToString()) %></td>
                             </tr>
                         </table>
                     </td>
                 </tr>
+
                 <tr>
                     <td>
-                        <h6 class="text-danger">संलग्न पत्रों की सूची(स्वप्रमाणित) एवं मूल प्रमाण पत्रों सहित सत्यापन के समय प्रस्तुत करना अनिवार्य होगा |<br />
-                            (All enclosures are to be self attested.)</h6>
+                        <h6 class="text-danger">
+                            संलग्न पत्रों की सूची(स्वप्रमाणित) एवं मूल प्रमाण पत्रों सहित सत्यापन के समय प्रस्तुत करना अनिवार्य होगा |
+                            <br />
+                            (All enclosures are to be self attested.)
+                        </h6>
+
                         <ol>
                             <li>पिछली परीक्षाओं की अंकसूची (Marksheet of last exams)</li>
                             <li>जन्म तारीख का प्रमाण पत्र/ दसवीं की अंकसूची (Date of birth certificate / Marksheet of class 10th)</li>
@@ -100,15 +125,28 @@
                         </ol>
                     </td>
                 </tr>
+
                 <tr>
                     <td>
-                        <% if (dt_details.Rows[0]["COURSE"].ToString() == "11" && dt_details.Rows[0]["YEAR"].ToString() == "1")
-                            { %>
-                        <h6 class="text-dark">मैंने उपरोक्त लिंक पर क्लिक कर "काउंसलिंग फॉर्म" भर कर सबमिट कर दिया है, तथा मोबाइल पर इसका स्क्रीनशॉट भी ले लिया है। (केवल बी.ए. भाग-I में प्रवेश लेने वाले आवेदनकर्ताओं पर लागू)</h6>
+                        <% if (dr["COURSE_ID"].ToString() == "11" && dr["YEAR"].ToString() == "1")
+                           { %>
+
+                            <h6 class="text-dark">
+                                मैंने उपरोक्त लिंक पर क्लिक कर "काउंसलिंग फॉर्म" भर कर सबमिट कर दिया है,
+                                तथा मोबाइल पर इसका स्क्रीनशॉट भी ले लिया है।
+                                (केवल बी.ए. भाग-I में प्रवेश लेने वाले आवेदनकर्ताओं पर लागू)
+                            </h6>
+
                         <% } %>
-                        <h6 class="text-dark">मै यह घोषणा करता/करती हूँ कि मेरे द्वारा उपरोक्त दी गई समस्त जानकारी सत्य है, महाविद्यालय विवरणिका के नियमों एवं व्यवस्थाओं का मैंने भली भांति अध्ययन कर लिया है| किसी भी प्रकार की जानकारी गलत पाए जाने पर मेरा आवेदन स्वतः निरस्त माना जायेगा</h6>
+
+                        <h6 class="text-dark">
+                            मै यह घोषणा करता/करती हूँ कि मेरे द्वारा उपरोक्त दी गई समस्त जानकारी सत्य है,
+                            महाविद्यालय विवरणिका के नियमों एवं व्यवस्थाओं का मैंने भली भांति अध्ययन कर लिया है|
+                            किसी भी प्रकार की जानकारी गलत पाए जाने पर मेरा आवेदन स्वतः निरस्त माना जायेगा
+                        </h6>
                     </td>
                 </tr>
+
                 <tr>
                     <td>
                         <table width="100%">
@@ -125,6 +163,7 @@
                         </table>
                     </td>
                 </tr>
+
                 <tr>
                     <td>
                         <div style="page-break-after: always;">
@@ -137,4 +176,5 @@
     </div>
 
     <% } %>
+
 </asp:Content>
